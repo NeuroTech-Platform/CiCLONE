@@ -370,7 +370,7 @@ class ImageModel:
         # Calculate aspect ratio based on voxel dimensions
         pixdim = self._images.get(self._primary_image_path).nifti_img.header.get_zooms()
         if orientation == 'axial':
-            aspect_ratio = pixdim[1] / pixdim[0]  # y/x
+            aspect_ratio = 1 / (pixdim[1] / pixdim[0])  # y/x
         elif orientation == 'sagittal':
             aspect_ratio = 1 / (pixdim[2] / pixdim[1])  # z/y
         else:  # coronal
