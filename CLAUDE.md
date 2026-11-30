@@ -40,6 +40,13 @@ make design file=forms/MainWindow.ui
 # The _ui.py files should NOT be manually edited
 ```
 
+## Releasing
+
+On every release, bump the version in `pyproject.toml` and `ciclone/_metadata.py`, and in
+`codemeta.json` update `version`, `dateModified` (the release date), `downloadUrl` and
+`releaseNotes` (both name the new tag): the EBRAINS Knowledge Graph reads that file from the
+repository and scans it daily. Then publish the GitHub release for the tag.
+
 ## Architecture
 
 ### MVC Pattern with Controllers
